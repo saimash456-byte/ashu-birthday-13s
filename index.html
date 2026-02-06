@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Days – For Ashu 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Georgia',serif;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffb3c6,#ff77a9,#ff4d6d);
+  color:white;
+}
+
+/* SCENES */
+.scene{
+  display:none;
+  position:absolute;
+  inset:0;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex;}
+
+/* TEXT & BUTTONS */
+.text{font-size:22px;margin:15px;}
+button{
+  padding:12px 30px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:white;
+  color:#ff4d6d;
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:25px;
+  animation:fall 4s linear infinite;
+  color:#ff4d6d;
+}
+@keyframes fall{
+  0%{top:-20px;}
+  100%{top:110%;}
+}
+
+/* OTHER ELEMENTS */
+.envelope{font-size:70px;animation:float 2s infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px);}}
+.letter{background:#fff1f2;color:#3a0f1c;border-radius:20px;padding:25px;max-width:650px;box-shadow:0 25px 50px rgba(0,0,0,.4);}
+.top{font-size:26px;font-weight:bold;color:#c9184a;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 -->
+<div class="scene active" id="s1">
+  <div class="text">Someone is coming with something special…</div>
+  <button onclick="next(2)">Continue</button>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene" id="s2">
+  <div class="text">Knock… Knock… 💖</div>
+  <button onclick="next(3)">Open Door</button>
+</div>
+
+<!-- SCENE 3 -->
+<div class="scene" id="s3">
+  <div class="envelope">💌</div>
+  <div class="text">A letter wrapped in love… only for Ashu Janu 🤍</div>
+  <button onclick="next(4)">Take Letter</button>
+</div>
+
+<!-- SCENE 4 SIGN -->
+<div class="scene" id="s4">
+  <p>Sign it with your heart ✍️</p>
+  <canvas id="sign" width="280" height="150" style="border:2px dashed #c9184a;border-radius:12px;background:white;"></canvas>
+  <button onclick="next(5)">Done</button>
+</div>
+
+<!-- SCENE 5 OPEN OPTION -->
+<div class="scene" id="s5" style="background:linear-gradient(135deg,#ffc0cb,#ff69b4,#ff1493);">
+  <h2>Do you want to open the letter? 💌</h2>
+  <div id="floatingHearts"></div>
+  <button onclick="sad()">No 😢</button>
+  <button onclick="happy()">Yes ❤️</button>
+  <div id="reaction" style="font-size:50px;margin-top:20px;"></div>
+</div>
+
+<!-- SCENE 6 LETTER PART 1 -->
+<div class="scene" id="s6">
+  <div class="letter">
+    <div class="top">✨ 12 DAYS LEFT ✨</div>
+    <h2>Advance Happy Birthday 🎂</h2>
+    <h3>Ashu Janu 💖</h3>
+    <h4>Meri Rahat-e-Jaan, Mera Sakoon-e-Qalb 🤍</h4>
+    <p>
+      Tumhare hone se main mukammal ho jata hoon…<br>
+      aur jab tum door hoti ho, to jaise kuch adhoora reh jata hai 💔<br><br>
+      Tumhari ek jhalak mere dil ko sakoon de deti hai,<br>
+      aur tumhein dekhe baghair mera dil bechain rehta hai 🫀<br><br>
+      Tum muskurati ho to lagta hai waqt tham sa gaya ho…
+    </p>
+  </div>
+  <button onclick="next(7)">Read More ❤️</button>
+</div>
+
+<!-- SCENE 7 LETTER PART 2 -->
+<div class="scene" id="s7">
+  <div class="letter">
+    <p>
+      Tum meri rahat bhi ho aur meri aadat bhi 🤍<br><br>
+      Tum meri kahani ka sabse khoobsurat hissa ho 📖<br><br>
+      Tum ho to main hoon,<br>
+      tum na ho to main sirf ek khali sa ehsaas hoon…
+    </p>
+    <h3>Happy Birthday meri pyari Ashu Janu 🎉💖</h3>
+  </div>
+</div>
+
+<script>
+const scenes=document.querySelectorAll('.scene');
+function next(n){
+  scenes.forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+function sad(){
+  reaction.innerHTML="😢💔";
+}
+
+function happy(){
+  reaction.innerHTML="😊❤️";
+  setTimeout(()=>{
+    next(6);
+    hearts();
+  },900);
+}
+
+function hearts(){
+  for(let i=0;i<15;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerText='❤️';
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=3+Math.random()*3+'s';
+    document.getElementById('s5').appendChild(h);
+  }
+}
+
+/* SIGN */
+const canvas=document.getElementById("sign");
+const ctx=canvas.getContext("2d");
+let draw=false;
+canvas.onmousedown=()=>draw=true;
+canvas.onmouseup=()=>draw=false;
+canvas.onmousemove=e=>{
+  if(!draw) return;
+  ctx.fillStyle="#c9184a";
+  ctx.beginPath();
+  ctx.arc(e.offsetX,e.offsetY,2,0,Math.PI*2);
+  ctx.fill();
+};
+</script>
+
+</body>
+</html>
