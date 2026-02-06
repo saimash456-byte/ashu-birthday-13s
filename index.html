@@ -3,63 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For My Ashu Janu ❤️</title>
+    <title>Advance Birthday Wish - Ashu Janu</title>
     <style>
-        :root {
-            --rose: #ff4d6d;
-            --deep-red: #800f2f;
-            --gold: #d4af37;
-            --cream: #fff5f5;
-        }
+        :root { --rose: #ff4d6d; --deep: #590d22; --gold: #d4af37; }
+        body, html { margin: 0; padding: 0; overflow: hidden; font-family: 'Poppins', serif; background: #000; color: white; touch-action: none; }
 
-        body, html { margin: 0; padding: 0; overflow: hidden; font-family: 'Poppins', 'Georgia', serif; background: #000; }
-
-        .stage {
-            display: none; width: 100vw; height: 100vh;
-            justify-content: center; align-items: center;
-            flex-direction: column; text-align: center;
-            position: absolute; background-size: cover; background-position: center;
-        }
-
-        .active { display: flex; animation: fadeIn 1.5s ease-in; }
+        .stage { display: none; width: 100vw; height: 100vh; justify-content: center; align-items: center; flex-direction: column; text-align: center; position: absolute; }
+        .active { display: flex; animation: fadeIn 1s forwards; }
 
         /* Backgrounds */
-        #stage1 { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1000'); }
-        #stage2 { background: radial-gradient(circle, #3d2b1f, #1a0d06); }
-        #stage5 { background: var(--cream); color: #333; overflow-y: auto; overflow-x: hidden; }
+        #stage1 { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1000'); background-size: cover; }
+        #stage2 { background: #1a0d06; }
+        #stage5 { background: #fff5f5; color: #333; overflow-y: auto; display: none; }
 
-        /* 3D Door & Postman */
-        .car { font-size: 60px; position: absolute; left: -150px; animation: drive 4s ease-in-out forwards; }
-        .door-frame {
-            width: 150px; height: 240px; border: 8px solid #3d2b1f;
-            background: #5d4037; cursor: pointer; position: relative;
-            transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 50px rgba(0,0,0,0.8);
-        }
-        .door-open { transform: rotateY(-135deg); transform-origin: left; }
+        /* Door */
+        .door-frame { width: 150px; height: 250px; border: 8px solid #3d2b1f; background: #5d4037; cursor: pointer; transform-style: preserve-3d; transition: 1.2s; position: relative; }
+        .door-open { transform: rotateY(-130deg); transform-origin: left; }
 
-        /* Floating Hearts & Sparkles */
-        .heart { position: absolute; color: var(--rose); pointer-events: none; animation: floatUp 4s linear infinite; }
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
+        /* Signature Pad */
+        canvas { border: 2px dashed var(--rose); background: #fff; border-radius: 10px; cursor: crosshair; touch-action: none; }
 
-        /* The Letter Design */
-        .letter-header { position: sticky; top: 0; background: var(--rose); color: white; width: 100%; padding: 15px 0; font-weight: bold; z-index: 100; font-size: 1.2rem; }
-        .highlight { color: var(--rose); font-weight: bold; }
-        .special-name { color: var(--deep-red); font-size: 1.5rem; font-family: 'Brush Script MT', cursive; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        /* Buttons */
+        .btn { padding: 15px 30px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; margin: 10px; transition: 0.3s; }
+        .btn-yes { background: var(--rose); color: white; }
+        .btn-no { background: #444; color: white; position: relative; }
+
+        /* Letter Styling */
+        .letter-header { position: sticky; top: 0; background: var(--rose); color: white; width: 100%; padding: 10px 0; font-size: 1.1rem; z-index: 10; }
+        .special { color: var(--rose); font-family: 'Cursive', sans-serif; font-size: 1.5rem; }
         
-        /* Interactive Gift Box */
-        .gift-box { font-size: 70px; cursor: pointer; transition: 0.3s; animation: bounce 2s infinite; display: inline-block; margin-top: 30px; }
-        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
-
-        .btn { padding: 15px 35px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.4s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .btn-rose { background: var(--rose); color: white; }
-        .btn-rose:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--rose); }
-
-        @keyframes drive { 0% { left: -150px; } 100% { left: 45%; } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .heart-fall { position: absolute; top: -10%; animation: fall 4s linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -67,54 +42,46 @@
     <audio id="bgMusic" loop><source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg"></audio>
 
     <div id="stage1" class="stage active">
-        <div class="car">🚚💨</div>
-        <h1 style="margin-top: 100px; text-shadow: 2px 2px 10px #000;">Suno... Koi aaya hai! 💌</h1>
-        <button class="btn btn-rose" onclick="start()">See Who's There? ❤️</button>
+        <h1 style="text-shadow: 2px 2px 10px #000;">Ashu Janu, Suniye! 💌</h1>
+        <button class="btn btn-yes" onclick="start()">Koi aaya hai darwaze par...</button>
     </div>
 
     <div id="stage2" class="stage">
-        <h2 style="color: var(--gold); margin-bottom: 20px;">Open the door, Ashu Janu! 🚪</h2>
+        <h2 style="color:var(--gold)">Darwaza Kholiye... 🚪</h2>
         <div class="door-frame" id="door" onclick="openDoor()">
-            <div style="position:absolute; right:12px; top:50%; width:12px; height:12px; background:var(--gold); border-radius:50%; box-shadow: 0 0 10px gold;"></div>
+            <div style="position:absolute; right:10px; top:50%; width:15px; height:15px; background:gold; border-radius:50%;"></div>
         </div>
     </div>
 
-    <div id="stage3" class="stage" style="background: rgba(0,0,0,0.95);">
-        <div style="background: white; color: #333; padding: 30px; border-radius: 20px; box-shadow: 0 0 30px var(--rose);">
-            <h3>Mera Khat lene ke liye <br>Sign karein: 🖋️</h3>
-            <canvas id="canvas" width="280" height="130" style="border: 2px solid #eee; border-radius: 10px;"></canvas><br>
-            <button class="btn btn-rose" onclick="nextStage(4)">Complete Sign</button>
+    <div id="stage3" class="stage" style="background:rgba(0,0,0,0.9)">
+        <div style="background:white; color:#333; padding:20px; border-radius:15px;">
+            <h3>Yahan apne Sign karein 🖋️</h3>
+            <canvas id="signPad" width="280" height="150"></canvas><br>
+            <button class="btn btn-yes" onclick="nextStage(4)">OK, Sign Ho Gaye</button>
         </div>
     </div>
 
-    <div id="stage4" class="stage" style="background: var(--deep-red);">
-        <h1 style="font-size: 3rem;">🎁</h1>
-        <h2>It's a Romantic Letter!</h2>
-        <p>Kya aap ise kholna chahti hain?</p>
-        <div>
-            <button class="btn" style="background:white; color:var(--deep-red);" onclick="openLetter()">Ji Bilkul! 😍</button>
-            <button class="btn" style="background:#555; color:white;" onclick="alert('Ro mat! Dekho kitna pyara khat hai 😭❤️'); openLetter();">Nahi 😢</button>
+    <div id="stage4" class="stage" style="background:var(--deep)">
+        <div id="sadFace" style="display:none; font-size: 50px; margin-bottom: 20px;">😭</div>
+        <h2>Mera Khat kholna hai? 💌</h2>
+        <div id="decisionBox">
+            <button class="btn btn-yes" onclick="confirmOpen()">Ji Bilkul! 😍</button>
+            <button class="btn btn-no" id="noBtn" onclick="sayNo()">Nhi 😢</button>
         </div>
     </div>
 
     <div id="stage5" class="stage">
-        <div class="letter-header">⏳ Just 12 Days Left for My Rahat-e-Jaan's Birthday!</div>
-        <div style="padding: 50px 25px; max-width: 550px; text-align: left; position: relative;">
-            <h1 class="highlight" style="text-align:center;">Advance Happy Birthday <br><span class="special-name">Ashu Janu!</span> 🎂</h1>
-            <p><i>Pyari <span class="special-name">Ashu</span>,</i></p>
-            
-            <div id="letter-text"></div>
-            <center>
-                <button id="readMore" class="btn btn-rose" onclick="revealAll()">Read More ❤️</button>
-                <div id="finalPart" style="display:none; text-align: center;">
-                    <div class="gift-box" onclick="revealGift()">🎁</div>
-                    <p style="font-size: 0.9rem; color: #888;">Tap the gift for a surprise!</p>
-                </div>
-            </center>
+        <div class="letter-header">⏳ 12 Days Left for the Big Day!</div>
+        <div style="padding: 40px 20px; max-width: 500px; text-align: left;">
+            <center><h2 class="special">Advance Happy Birthday <br>Ashu Janu! 🎂</h2></center>
+            <p><i>Meri <span class="special">Rahat-e-Jaan</span>,</i></p>
+            <div id="fullLetter"></div>
+            <center><button id="moreBtn" class="btn btn-yes" onclick="revealMore()">Read More ❤️</button></center>
         </div>
     </div>
 
     <script>
+        const music = document.getElementById('bgMusic');
         const lines = [
             "Tumhare hone se main mukammal ho jata hoon…",
             "aur jab tum door hoti ho, to jaise kuch adhoora reh jata hai 💔",
@@ -135,48 +102,78 @@
             "<b>Tum meri rahat-e-jaan, mera sakoon-e-qalb ho</b>"
         ];
 
-        function start() { document.getElementById('bgMusic').play(); nextStage(2); }
-        function nextStage(n) { document.querySelectorAll('.stage').forEach(s => s.classList.remove('active')); document.getElementById('stage'+n).classList.add('active'); }
-        function openDoor() { document.getElementById('door').classList.add('door-open'); setTimeout(()=>nextStage(3), 1500); }
-        
-        function openLetter() {
+        function start() { music.play(); nextStage(2); }
+        function nextStage(n) { document.querySelectorAll('.stage').forEach(s => {s.classList.remove('active'); s.style.display='none';}); const st = document.getElementById('stage'+n); st.style.display='flex'; st.classList.add('active'); }
+        function openDoor() { document.getElementById('door').classList.add('door-open'); setTimeout(() => nextStage(3), 1200); }
+
+        function sayNo() {
+            document.getElementById('sadFace').style.display = 'block';
+            alert("Nhi kyun? 😭 Please 'Ji Bilkul' kaho!");
+        }
+
+        function confirmOpen() {
+            alert("Thanks! 😍 🎉");
             nextStage(5);
-            const box = document.getElementById('letter-text');
-            for(let i=0; i<7; i++) box.innerHTML += `<p style="animation: fadeIn 1s forwards;">${lines[i]}</p>`;
-            createHearts();
+            showInitial();
+            setInterval(createHeart, 400);
         }
 
-        function revealAll() {
-            document.getElementById('readMore').style.display = 'none';
-            const box = document.getElementById('letter-text');
-            box.innerHTML = "";
-            lines.forEach(line => box.innerHTML += `<p>${line}</p>`);
-            document.getElementById('finalPart').style.display = 'block';
+        function showInitial() {
+            const container = document.getElementById('fullLetter');
+            for(let i=0; i<7; i++) container.innerHTML += `<p>${lines[i]}</p>`;
         }
 
-        function revealGift() {
-            alert("🌹 A bouquet of 1000 roses for you! 🌹\nAnd a promise to stay forever. Happy Advance Birthday!");
+        function revealMore() {
+            document.getElementById('moreBtn').style.display = 'none';
+            const container = document.getElementById('fullLetter');
+            container.innerHTML = "";
+            lines.forEach(line => container.innerHTML += `<p>${line}</p>`);
         }
 
-        function createHearts() {
-            setInterval(() => {
-                const h = document.createElement('div');
-                h.className = 'heart';
-                h.innerHTML = ['❤️','💖','✨','🌸'][Math.floor(Math.random()*4)];
-                h.style.left = Math.random()*100 + 'vw';
-                h.style.fontSize = (Math.random()*20 + 15) + 'px';
-                document.getElementById('stage5').appendChild(h);
-                setTimeout(() => h.remove(), 4000);
-            }, 400);
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart-fall';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.color = 'red';
+            document.getElementById('stage5').appendChild(h);
+            setTimeout(() => h.remove(), 4000);
         }
 
-        // Canvas Logic
-        const canvas = document.getElementById('canvas');
+        // --- Improved Signature Logic (Mobile & PC) ---
+        const canvas = document.getElementById('signPad');
         const ctx = canvas.getContext('2d');
-        let painting = false;
-        canvas.onmousedown = () => painting = true;
-        canvas.onmouseup = () => { painting = false; ctx.beginPath(); };
-        canvas.onmousemove = (e) => { if(!painting) return; ctx.lineWidth=3; ctx.lineCap='round'; ctx.strokeStyle='#ff4d6d'; ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); };
+        let drawing = false;
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX || e.touches[0].clientX) - rect.left,
+                y: (e.clientY || e.touches[0].clientY) - rect.top
+            };
+        }
+
+        function startDraw(e) { drawing = true; draw(e); }
+        function endDraw() { drawing = false; ctx.beginPath(); }
+        function draw(e) {
+            if (!drawing) return;
+            const pos = getPos(e);
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#333';
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
+        canvas.addEventListener('touchend', endDraw);
+
     </script>
 </body>
 </html>
